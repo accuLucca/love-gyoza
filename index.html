@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Um Convite Muito Especial ❤️</title>
+  <meta name="description" content="Um convite especial para a noiva mais linda do mundo para um jantar no Gyoza Bar Curitiba hoje à noite!">
+  <meta name="theme-color" content="#1a0b12">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient Audio & Sound Toggle -->
+  <div class="sound-control-wrapper">
+    <button id="soundToggle" class="sound-btn" aria-label="Efeitos sonoros" title="Ativar/desativar som ambiente">
+      <span id="soundIcon">🎵</span>
+    </button>
+  </div>
+
+  <!-- Background Sakura Canvas -->
+  <canvas id="sakuraCanvas"></canvas>
+
+  <!-- Background Ambient Glow & Torii Silhouette -->
+  <div class="ambient-glow"></div>
+  <div class="japanese-pattern-overlay"></div>
+
+  <!-- Main Mobile App Container -->
+  <main class="app-viewport">
+    
+    <!-- Progress Indicator Dots -->
+    <div class="progress-bar-container" id="progressBar">
+      <div class="step-dot active" data-step="1"></div>
+      <div class="step-dot" data-step="2"></div>
+      <div class="step-dot" data-step="3"></div>
+      <div class="step-dot" data-step="4"></div>
+      <div class="step-dot" data-step="5"></div>
+    </div>
+
+    <!-- ========================================================
+         LAYER 1: O ENVELOPE / CONVITE LACRADO
+         ======================================================== -->
+    <section class="screen active" id="screen1">
+      <div class="screen-content text-center">
+        <div class="japanese-badge">
+          <span class="badge-kanji">愛の招待状</span>
+          <span class="badge-sub">Mensagem Secreta</span>
+        </div>
+
+        <h1 class="hero-title">Para a noiva mais linda do mundo...</h1>
+        <p class="hero-subtitle">Chegou uma entrega urgente reservada exclusivamente para hoje à noite.</p>
+
+        <!-- Interactive Envelope -->
+        <div class="envelope-wrapper" id="envelopeTrigger">
+          <div class="envelope-glow"></div>
+          <div class="envelope">
+            <div class="envelope-top-fold"></div>
+            <div class="wax-seal">
+              <span class="seal-icon">🥟</span>
+              <span class="seal-heart">❤️</span>
+            </div>
+            <div class="envelope-body">
+              <div class="letter-peek">
+                <span class="peek-text">Toque para abrir ✨</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="primary-btn glow-pulse" id="btnOpenEnvelope">
+          <span>Abrir Convite</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         LAYER 2: A PROPOSTA & BOTÃO DIVERTIDO
+         ======================================================== -->
+    <section class="screen" id="screen2">
+      <div class="screen-content">
+        <div class="card-glass">
+          <div class="tag-romantic">✨ Momento Especial</div>
+          <h2 class="section-title">Meu amor...</h2>
+          <p class="romantic-text">
+            Você andou trabalhando duro, sendo incrível e iluminando tudo ao meu redor. Por isso, preparei uma noite que você merece viver.
+          </p>
+
+          <div class="decision-box">
+            <p class="question-text">Você aceita ter um jantar inesquecível e romântico comigo <strong>hoje à noite</strong>?</p>
+            
+            <div class="choice-buttons-area" id="choiceArea">
+              <button class="choice-btn accept-btn" id="btnAcceptDate">
+                <span class="btn-emoji">🥰</span>
+                <span>Sim, eu aceito!</span>
+              </button>
+
+              <button class="choice-btn dodge-btn" id="btnRejectDate">
+                <span>Não quero...</span>
+              </button>
+            </div>
+            <p class="hint-dodge" id="dodgeHint"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         LAYER 3: O DESTINO SECRETO & GASTRONOMIA
+         ======================================================== -->
+    <section class="screen" id="screen3">
+      <div class="screen-content">
+        <div class="card-glass">
+          <div class="destination-header">
+            <span class="dest-badge">🥟 Destino Oficial</span>
+            <span class="curitiba-pill">📍 Curitiba</span>
+          </div>
+
+          <h2 class="dest-title">Gyoza Bar Curitiba</h2>
+          <p class="dest-intro">
+            Hoje é dia de esquecer a rotina e saborear o melhor da culinária asiática no ambiente mais acolhedor da cidade!
+          </p>
+
+          <div class="menu-highlights">
+            <div class="food-card" data-food="gyoza">
+              <div class="food-icon-wrap">🥟</div>
+              <div class="food-details">
+                <h3 class="food-name">Guiozas Perfeitos</h3>
+                <p class="food-desc">Artesanais, crocantes por baixo, suculentos e com molho especial.</p>
+              </div>
+            </div>
+
+            <div class="food-card" data-food="lamen">
+              <div class="food-icon-wrap">🍜</div>
+              <div class="food-details">
+                <h3 class="food-name">Lamen Fumegante</h3>
+                <p class="food-desc">Caldo rico e aconchegante, massa no ponto e o melhor conforto do mundo.</p>
+              </div>
+            </div>
+
+            <div class="food-card" data-food="drinks">
+              <div class="food-icon-wrap">🥂</div>
+              <div class="food-details">
+                <h3 class="food-name">Bebidas & Brindes</h3>
+                <p class="food-desc">Para brindar o nosso amor, nossa história e a noiva mais espetacular.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="interactive-dish-picker">
+            <p class="picker-label">O que você está com mais vontade de provar primeiro?</p>
+            <div class="chips-container" id="dishChips">
+              <button class="chip active" data-dish="Tudo! Quero a mesa cheia 🤤">Tudo junto! 🤤</button>
+              <button class="chip" data-dish="Guiozas artesanais crocantes 🥟">Muitos Guiozas 🥟</button>
+              <button class="chip" data-dish="Aquele lamen quentinho e maravilhoso 🍜">Lamen quentinho 🍜</button>
+            </div>
+          </div>
+
+          <button class="primary-btn mt-4" id="btnNextToDress">
+            <span>Avançar para o Dress Code</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         LAYER 4: O DRESS CODE & PEDIDO ESPECIAL
+         ======================================================== -->
+    <section class="screen" id="screen4">
+      <div class="screen-content">
+        <div class="card-glass dress-card">
+          <div class="sparkle-top">✨ 👗 ✨</div>
+          <span class="tag-romantic">Um Pedido Especial do Seu Noivo</span>
+          
+          <h2 class="section-title">O Seu Look de Hoje</h2>
+
+          <div class="dress-message-box">
+            <div class="quote-mark">“</div>
+            <p class="dress-text-highlight">
+              Quero que você coloque aquele seu <strong>vestido bem lindo e maravilhoso</strong>!
+            </p>
+            <p class="dress-text-sub">
+              Você fica deslumbrante de vestido, e hoje a noite é toda para você brilhar, ser mimada e nós curtirmos cada segundo juntos.
+            </p>
+          </div>
+
+          <!-- Interactive Style Compliment Generator -->
+          <div class="compliment-box" id="complimentBox">
+            <div class="compliment-icon">👑</div>
+            <div class="compliment-content">
+              <span class="compliment-tag">Lembrete do Noivo:</span>
+              <p class="compliment-phrase" id="complimentPhrase">"Qualquer vestido que você colocar fica perfeito porque quem brilha é você."</p>
+            </div>
+            <button class="btn-reroll" id="btnRerollCompliment" title="Outro elogio">✨</button>
+          </div>
+
+          <button class="primary-btn mt-4" id="btnNextToRSVP">
+            <span>Ver os Detalhes Finais</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         LAYER 5: DETALHES FINAIS, CONFIRMAÇÃO & WHATSAPP
+         ======================================================== -->
+    <section class="screen" id="screen5">
+      <div class="screen-content">
+        <div class="card-glass ticket-card">
+          <div class="ticket-header">
+            <div class="ticket-brand">
+              <span class="ticket-logo">🥟❤️</span>
+              <span class="ticket-title">VOUCHER DO AMOR</span>
+            </div>
+            <div class="ticket-badge">VÁLIDO HOJE</div>
+          </div>
+
+          <div class="ticket-divider">
+            <div class="notch notch-left"></div>
+            <div class="dashed-line"></div>
+            <div class="notch notch-right"></div>
+          </div>
+
+          <div class="ticket-body">
+            <div class="info-row">
+              <span class="info-label">📅 QUANDO</span>
+              <span class="info-value"><strong>Hoje à noite!</strong></span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">📍 ONDE</span>
+              <span class="info-value">Gyoza Bar Curitiba</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">👗 TRAJE</span>
+              <span class="info-value">Aquele seu vestido lindo ✨</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">🍜 CARDÁPIO</span>
+              <span class="info-value" id="selectedDishSummary">Guiozas & Lamen saborosos</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">💑 COMPANHIA</span>
+              <span class="info-value">Seu noivo apaixonado</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="final-actions">
+            <button class="primary-btn celebration-btn" id="btnConfirmRSVP">
+              <span class="btn-icon">💖</span>
+              <span>Confirmar Presença com o Noivo</span>
+            </button>
+
+            <a href="#" id="whatsappBtn" class="whatsapp-btn" target="_blank" rel="noopener noreferrer">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.665-.698c.997.545 2.015.897 3.242.897 3.18 0 5.766-2.586 5.767-5.767.001-3.18-2.585-5.766-5.768-5.766zm9.969 5.766c0 5.485-4.484 9.969-9.969 9.969-1.748 0-3.385-.45-4.814-1.24l-7.217 1.892 1.928-7.037c-.87-1.487-1.366-3.218-1.366-5.064 0-5.485 4.484-9.969 9.969-9.969 5.485 0 9.969 4.484 9.969 9.969z"/></svg>
+              <span>Responder no WhatsApp</span>
+            </a>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Gyoza+Bar+Curitiba" target="_blank" class="maps-btn" rel="noopener noreferrer">
+              <span>🗺️ Ver localização do Gyoza Bar</span>
+            </a>
+          </div>
+
+          <div class="love-footer">
+            <p>Mal posso esperar para te ver pronta e linda! Te amo. ❤️</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
